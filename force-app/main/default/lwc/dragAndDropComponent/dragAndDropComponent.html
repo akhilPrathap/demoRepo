@@ -1,0 +1,19 @@
+<template>
+    <div class="task-list">
+        <lightning-card title="Tasks">
+            <div class="slds-p-around_small">
+               
+        <template for:each={tasks} for:item="task">
+            <div
+                key={task.Id}
+                draggable="true"
+                ondragstart={handleDragStart}
+                class="slds-p-around_small slds-box"
+            >
+                {Name}
+            </div>
+        </template>
+    </div>
+        </lightning-card>
+    </div>
+</template>

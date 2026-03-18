@@ -1,0 +1,24 @@
+<template>
+
+    <lightning-card title="Pricing Breakdown">
+
+        <template if:true={isLoading}>
+            <lightning-spinner>
+            </lightning-spinner>
+        </template>
+        <template if:true={showTable}>
+             <lightning-datatable
+            key-field="productName"
+            data={data}
+            columns={columns}
+            hide-checkbox-column>
+        </lightning-datatable>
+        </template>
+      <template if:false={showTable}>
+        No Data Found
+      </template>
+       
+
+    </lightning-card>
+
+</template>

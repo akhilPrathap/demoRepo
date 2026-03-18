@@ -1,0 +1,28 @@
+<template>
+    <lightning-card title="Voice to Text Converter" icon-name="custom:custom14">
+        <div class="slds-m-around_medium">
+           <div class="slds-text-align_center"> 
+                    <lightning-button label="Start Recording" variant="brand" onclick={startRecording} disabled={isStartDisabled}></lightning-button>
+                    <lightning-button label="Stop Recording" variant="brand" onclick={stopRecording} disabled={isStopDisabled}></lightning-button>
+             </div>
+             <template lwc:if={transcript}>
+                <div class="slds-box slds-theme_default slds-m-top_medium">
+                    <p>{transcript}</p>
+                </div>
+             </template>
+             <template lwc:if={error}>
+                 <div class="slds-box slds-theme_error slds-m-top_medium">
+                    <p>{errorMessage}</p> 
+                  </div>
+             </template>
+             <template if:true={shouldShowDefaultMessage}>
+                <div class="slds-box slds-theme_error slds-m-top_medium">
+                <p>
+                    Click on the start button to start recording your voice.
+                </p>
+            </div>
+             </template>
+        </div>
+        
+    </lightning-card>
+</template>

@@ -1,0 +1,21 @@
+<template>
+ <lightning-card >
+     <div class="slds-text-heading_medium slds-p-around_medium">
+         <p>Parent Component</p>
+     </div>
+     <div>
+         <lightning-input type="text" label="Enter Message to child" value={messageToChild} onchange={handleChange}></lightning-input>
+     </div>
+    
+     <div>
+         Message from child :  {messageFromChild}
+     </div>
+     <div>
+         Message to child :  {messageToChild}
+     </div>
+
+      <div>
+         <c-child-component message-from-parent={messageToChild} onmessagetoparent={handleChildMessage}></c-child-component>
+     </div>
+ </lightning-card>  
+</template>
